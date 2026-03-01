@@ -1,0 +1,148 @@
+.chat-window {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────── */
+.empty-state {
+  margin: auto;
+  text-align: center;
+  max-width: 420px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 4px;
+}
+
+.empty-state h2 {
+  font-size: 1.6rem;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+
+.empty-state p {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+}
+
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: default;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.hint-icon {
+  font-size: 1.2rem;
+}
+
+/* ── Messages ───────────────────────────────────────────────────────── */
+.message {
+  display: flex;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 75%;
+  min-width: 0;
+  padding: 10px 16px 28px;
+  border-radius: 16px;
+  position: relative;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.message.user .message-bubble {
+  background: var(--accent);
+  color: white;
+  border-bottom-right-radius: 4px;
+  /* No TTS button for user messages — remove extra bottom pad */
+  padding-bottom: 10px;
+}
+
+.message.assistant .message-bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.message-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ── Agent badge ────────────────────────────────────────────────────── */
+.agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.agent-badge.researcher { background: #e0f2fe; color: #0369a1; }
+.agent-badge.doer       { background: #dcfce7; color: #15803d; }
+.agent-badge.verifier   { background: #fef9c3; color: #a16207; }
+.agent-badge.unclear    { background: #fee2e2; color: #b91c1c; }
+
+.confidence {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* ── TTS button ─────────────────────────────────────────────────────── */
+.tts-btn {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+  padding: 2px;
+}
+
+.tts-btn:hover {
+  opacity: 1;
+}
